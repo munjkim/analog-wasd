@@ -7,7 +7,7 @@ vendorId/productId/usagePage 조합에만 걸리는 장치를 피커에 노출�
 진단은 `hid-debug.html`을 브라우저에서 열어 "모든 HID 장치 보기"(필터 없음)로
 장치가 실제로 노출하는 `usagePage`를 확인한다.
 
-## 알려진 사례: Wooting 아날로그 인터페이스 V1 → V2
+## 확인 사례: Wooting 아날로그 인터페이스 V1 → V2
 
 Wooting은 **펌웨어 2.13.0 / Wootility 5.3.0**부터 아날로그 인터페이스를 바꿨다.
 
