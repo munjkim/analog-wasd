@@ -4,6 +4,8 @@ Move a player with WASD — but instead of the usual 8 directions, the movement
 vector is the **vector sum of analog key depths** read over WebHID from an
 analog keyboard (Wooting, Razer, …).
 
+![Analog vs digital WASD movement demo](assets/demo.gif)
+
 Two players run side by side from the *same* input and the *same* formula:
 
 | | input representation | result |
