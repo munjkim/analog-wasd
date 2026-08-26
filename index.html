@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analog WASD — Vector Movement Demo</title>
+  <!-- Inline SVG favicon (avoids a separate request / 404 for favicon.ico) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B9%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js for the real-time depth graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-streaming@2"></script>
+</head>
+<body>
+  <h1>Analog WASD — Vector Movement</h1>
+  <p class="subtitle">
+    Same keys, same formula — the <strong>analog player</strong> (solid) moves by the
+    vector sum of key depths, the <strong>digital ghost</strong> (dashed) sees only
+    on/off and snaps to 8 directions at full speed.
+  </p>
+
+  <!-- Connection Controls -->
+  <div class="connection-controls">
+    <button id="connectBtn" class="btn btn-primary">Connect</button>
+    <div id="connectionStatus" class="connection-status">Not connected — digital fallback (keys read as 0/1)</div>
+    <div id="samplingRate" class="sampling-rate" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- Input panel + playfield -->
+  <main class="demo-grid">
+    <section class="input-panel">
+      <h2>Input</h2>
+      <div class="wasd-cluster" role="application" aria-label="WASD key depth visualization">
+        <div class="row">
+          <div class="key" data-code="KeyW" role="button" aria-label="W key" tabindex="0">W</div>
+        </div>
+        <div class="row">
+          <div class="key" data-code="KeyA" role="button" aria-label="A key" tabindex="0">A</div>
+          <div class="key" data-code="KeyS" role="button" aria-label="S key" tabindex="0">S</div>
+          <div class="key" data-code="KeyD" role="button" aria-label="D key" tabindex="0">D</div>
+        </div>
+      </div>
+      <canvas id="gaugeCanvas" role="img"
+              aria-label="Vector gauge showing the summed movement vector"></canvas>
+
+      <div class="tunables">
+        <label>Actuation <span id="actuationVal">0.40</span>
+          <input type="range" id="actuation" min="0.05" max="0.95" step="0.05" value="0.40">
+        </label>
+        <label>Deadzone <span id="deadzoneVal">0.05</span>
+          <input type="range" id="deadzone" min="0" max="0.30" step="0.01" value="0.05">
+        </label>
+        <label>Gamma <span id="gammaVal">1.0</span>
+          <input type="range" id="gamma" min="0.5" max="3" step="0.1" value="1.0">
+        </label>
+        <label>Max speed <span id="maxSpeedVal">400</span> px/s
+          <input type="range" id="maxSpeed" min="100" max="800" step="50" value="400">
+        </label>
+      </div>
+    </section>
+
+    <section class="field-panel">
+      <div class="field-header">
+        <h2>Playfield</h2>
+        <div class="field-legend">
+          <label class="legend-item">
+            <input type="checkbox" id="showAnalog" checked>
+            <span class="legend-dot analog"></span>analog
+          </label>
+          <label class="legend-item">
+            <input type="checkbox" id="showGhost" checked>
+            <span class="legend-dot ghost"></span>digital ghost
+          </label>
+        </div>
+        <button id="clearBtn" class="btn btn-secondary">Clear trails</button>
+      </div>
+      <canvas id="fieldCanvas" role="img"
+              aria-label="Playfield where the analog player and the digital ghost move"></canvas>
+    </section>
+  </main>
+
+  <!-- Real-time depth chart -->
+  <section class="charts-container">
+    <h2>Key Depths (last 3s)</h2>
+    <div class="chart-container">
+      <canvas id="depthChart" role="img"
+              aria-label="Real-time analog depth chart for the W, A, S, and D keys"></canvas>
+    </div>
+  </section>
+
+  <script src="AnalogSense.js"></script>
+  <script src="move.js"></script>
+</body>
+</html>
